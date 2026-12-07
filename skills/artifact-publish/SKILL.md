@@ -28,10 +28,21 @@ evidence/checkout/
 tailscale status --json | jq -r '.Self.DNSName // empty' | sed 's/\.$//'
 ```
 
-2. Read the OpenCode port:
+2. Read the OpenCode port. The live record is under the state directory; the user config is the fallback:
 
 ```sh
-python3 -c "import json,os; print(json.load(open(os.path.expanduser('~/.config/opencode/service.json')))['port'])"
+python3 - <<'PY'
+import json, os
+for path in (
+    os.path.expanduser("~/.local/state/opencode/service.json"),
+    os.path.expanduser("~/.config/opencode/service.json"),
+):
+    try:
+        print(json.load(open(path))["port"])
+        break
+    except (FileNotFoundError, KeyError, ValueError):
+        pass
+PY
 ```
 
 3. Call:
