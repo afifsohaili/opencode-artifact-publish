@@ -38,11 +38,13 @@ Requires OpenCode 2.2.4 or newer and `experimental.artifacts` enabled.
 {
   "$schema": "https://opencode.ai/config.json",
   "experimental": { "artifacts": true },
-  "plugins": ["file:///absolute/path/to/opencode-artifact-publish"]
+  "plugins": ["file://{env:HOME}/Projects/opencode-artifact-publish"]
 }
 ```
 
 Clone the repo, point the plugin at the checkout, and OpenCode loads the server tool, the TUI command, and the Desktop panel from the package exports. The GUI bundle is committed; no build step for users.
+
+`{env:HOME}` keeps the same config working on every machine. Change `Projects/opencode-artifact-publish` if you clone somewhere else.
 
 Restart is not required. OpenCode watches config and reloads plugins.
 
@@ -142,7 +144,7 @@ Plugin options are optional.
 {
   "plugins": [
     {
-      "package": "file:///absolute/path/to/opencode-artifact-publish",
+      "package": "file://{env:HOME}/Projects/opencode-artifact-publish",
       "options": {
         "publicBaseUrl": "http://mac.tailnet.ts.net:15001"
       }

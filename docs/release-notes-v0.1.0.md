@@ -16,7 +16,7 @@ Publish agent-built HTML reports as stable OpenCode artifacts, with screenshots 
 ```jsonc
 {
   "experimental": { "artifacts": true },
-  "plugins": ["file:///absolute/path/to/opencode-artifact-publish"]
+  "plugins": ["file://{env:HOME}/Projects/opencode-artifact-publish"]
 }
 ```
 
