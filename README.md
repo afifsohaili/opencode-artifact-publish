@@ -33,7 +33,7 @@ This plugin turns the folder into an OpenCode artifact:
 
 ## Install
 
-Requires OpenCode 2.2.4 or newer and `experimental.artifacts` enabled.
+Requires OpenCode 2.4.5 or newer and `experimental.artifacts` enabled.
 
 ```jsonc
 {

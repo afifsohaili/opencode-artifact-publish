@@ -24,6 +24,8 @@
 - `learning/opencode-artifacts/live-example` published `created` → `unchanged` → `updated` on the same `art_…` ID.
 - The published `screens/01-checkout.png` served as `PNG image data, 1200 x 760`.
 - The course workspace published as an artifact with 10 text files and no binaries.
+- The TUI `/artifacts` dialog opened in a real `opencode` session and listed the published artifacts.
+- Both MagicDNS view URLs returned `200` with the server credential; the MagicDNS PNG route also returned `200`.
 
 ## Next phase must-know
 
