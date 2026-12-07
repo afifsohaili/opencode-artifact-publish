@@ -3,6 +3,7 @@ import { join } from "node:path"
 import { Plugin, type PluginOptions } from "@opencode/plugin"
 import { createArtifactApi, resolveEndpoint } from "./api"
 import { publishArtifact, type PublishInput, type PublishOptions, type PublishResult } from "./publish"
+import { createArtifactPublishSkill } from "./skill"
 
 const INPUT_SCHEMA = {
   type: "object",
@@ -155,6 +156,10 @@ export default Plugin.define({
           return { content: formatPublishResult(result), output: result }
         },
       })
+    })
+
+    await ctx.skill.transform((editor) => {
+      editor.add(createArtifactPublishSkill())
     })
   },
 })

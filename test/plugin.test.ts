@@ -30,6 +30,12 @@ test("registers artifact_publish with a JSON schema input", async () => {
         return { dispose: async () => undefined }
       },
     },
+    skill: {
+      transform: async (callback: (editor: unknown) => void) => {
+        callback({ add: () => undefined })
+        return { dispose: async () => undefined }
+      },
+    },
   }
 
   await plugin.setup(context as never)
