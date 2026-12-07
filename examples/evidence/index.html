@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout verification</title>
+<style>
+  :root { --paper:#fbf8f3; --ink:#1d1b18; --muted:#6b645a; --rule:#d8d0c2; --accent:#9a3d1f; --green:#2f6b4f; --green-soft:#e3efe8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Georgia, serif; }
+  main { max-width:820px; margin:0 auto; padding:48px 24px 80px; }
+  .kicker { font:700 11px/1.4 ui-sans-serif,system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+  h1 { font-size:clamp(2rem,6vw,3.4rem); line-height:1.08; margin:0 0 12px; letter-spacing:-.02em; }
+  .lede { color:var(--muted); font-size:1.15rem; margin:0 0 28px; }
+  .verdict { display:inline-flex; align-items:center; gap:10px; background:var(--green-soft); color:var(--green); font:700 13px/1 ui-sans-serif,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; padding:10px 14px; border-radius:999px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--green); }
+  h2 { font-size:1.35rem; margin:44px 0 12px; padding-top:18px; border-top:1px solid var(--rule); }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th { font:700 11px/1.4 ui-sans-serif,system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .pass { color:var(--green); font-weight:700; }
+  figure { margin:24px 0; }
+  img { display:block; width:100%; height:auto; border:1px solid var(--rule); border-radius:10px; }
+  figcaption { color:var(--muted); font-size:.86rem; margin-top:8px; }
+  .residual { border-left:3px solid var(--accent); background:#f4e5dd; padding:12px 16px; border-radius:0 8px 8px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86em; background:#f1ece3; padding:2px 6px; border-radius:4px; }
+  footer { margin-top:48px; color:var(--muted); font-size:.82rem; border-top:1px solid var(--rule); padding-top:16px; }
+  @media (max-width:520px) { th:nth-child(2),td:nth-child(2) { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Verification report · Checkout</p>
+  <h1>Checkout completes end to end</h1>
+  <p class="lede">The cart, payment, and confirmation paths were exercised in the real browser. The order reached the API and the confirmation screen rendered the server’s response.</p>
+  <span class="verdict"><span class="dot"></span>Pass · 4 checks</span>
+
+  <h2>Proof</h2>
+  <table>
+    <thead><tr><th>Claim</th><th>Path</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Cart total matches the API</td><td><code>POST /api/cart/quote</code></td><td class="pass">Pass</td></tr>
+      <tr><td>Payment intent is created</td><td><code>POST /api/checkout</code></td><td class="pass">Pass</td></tr>
+      <tr><td>Confirmation renders the order</td><td><code>/checkout/success</code></td><td class="pass">Pass</td></tr>
+      <tr><td>No console errors</td><td>Browser console</td><td class="pass">Pass</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Checkout screen</h2>
+  <figure>
+    <img src="screens/01-checkout.png" alt="Checkout form with order summary and pay button">
+    <figcaption>Payment form at 1440 px. The order summary is server-rendered and the total is recomputed on submit.</figcaption>
+  </figure>
+
+  <h2>Residuals</h2>
+  <p class="residual">3-D Secure was not exercised. The sandbox card returns immediately, so the challenge frame path is unverified.</p>
+
+  <h2>Raw response</h2>
+  <pre><code>{ "orderID": "ord_4182", "status": "confirmed", "total": 14900 }</code></pre>
+
+  <footer>Built with local screenshots and an API capture. Publish this folder with <code>artifact_publish</code>.</footer>
+</main>
+</body>
+</html>

@@ -14,6 +14,8 @@ artifact_publish({ path: "evidence/checkout", title: "Checkout verification" })
 → http://mac.tailnet.ts.net:15001/api/experimental/artifacts/art_…/view/
 ```
 
+![Published verification report](docs/example.jpg)
+
 ## Why
 
 Agents produce verification reports, diagrams, and visual explainers. The usual delivery is a folder plus `python3 -m http.server`, which leaves a process per report, a port to remember, and a link that dies with the terminal.
