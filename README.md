@@ -1,6 +1,7 @@
 # opencode-artifact-publish
 
 [![CI](https://github.com/afifsohaili/opencode-artifact-publish/actions/workflows/ci.yml/badge.svg)](https://github.com/afifsohaili/opencode-artifact-publish/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/afifsohaili/opencode-artifact-publish)](https://github.com/afifsohaili/opencode-artifact-publish/releases)
 
 Publish an agent-built HTML folder as a stable artifact link, without starting a Python server.
 
