@@ -4,6 +4,15 @@
   "description": "Publish agent HTML reports as stable, screenshot-complete artifacts with a MagicDNS link.",
   "type": "module",
   "license": "MIT",
+  "author": "Afif Sohaili",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afifsohaili/opencode-artifact-publish.git"
+  },
+  "homepage": "https://github.com/afifsohaili/opencode-artifact-publish#readme",
+  "bugs": {
+    "url": "https://github.com/afifsohaili/opencode-artifact-publish/issues"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./tui": "./src/tui.ts",
