@@ -22,7 +22,10 @@
     "src",
     "dist",
     "skills",
+    "docs/example.jpg",
     "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
     "LICENSE"
   ],
   "keywords": [
