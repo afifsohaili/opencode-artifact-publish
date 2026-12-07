@@ -67,7 +67,60 @@ The result includes:
 Published: http://mac.tailnet.ts.net:15001/api/experimental/artifacts/art_…/view/
 ```
 
-The companion `artifact-publish` skill checks Tailscale, picks the MagicDNS host, and forces that line into the final reply so the mobile app indexes it.
+The companion `artifact-publish` skill checks Tailscale, picks the MagicDNS host, and forces that line into the final reply.
+
+## Session Media
+
+The OpenCode mobile app collects links from the assistant’s reply, not from tool output. The skill ends with:
+
+```text
+Published: http://mac.tailnet.ts.net:15001/api/experimental/artifacts/art_…/view/
+```
+
+That line appears in **Session Media → Links** under “Shared by the agent.” Republishing keeps the same URL, so the saved link keeps working.
+
+If the link asks for a password, it is the OpenCode server password from `~/.config/opencode/service.json`.
+
+## Surfaces
+
+| Surface | How |
+|---|---|
+| Agent | `artifact_publish({ path, title })` |
+| TUI | `/artifacts` lists this project’s artifacts and opens the selected one. |
+| Desktop | The **Artifacts** side panel lists the session’s artifacts and opens one in the browser pane. |
+| Mobile | The published link appears in Session Media → Links. |
+
+## How it works
+
+### Relative assets
+
+Text files go through the OpenCode artifact API. Binary files are copied into the local provider folder after create/update. The page keeps its relative paths:
+
+```html
+<img src="screens/01-cart.png">
+```
+
+The view route serves both `index.html` and `screens/01-cart.png` from the same artifact folder. No data URLs, no base64, no rewriting.
+
+### Identity and upsert
+
+The default key is `projectID + realpath(path)`.
+
+- First publish: `artifact_create`, returns an `art_…` ID and URL.
+- Same folder, same content: `unchanged`, no write, same URL.
+- Same folder, changed content: `artifact_update`, same URL.
+- Artifact deleted elsewhere: the next publish recreates it.
+- Folder moved: new artifact; the old URL still works.
+
+Pass `key` to share one artifact across folders, or `title` to change the label without changing the URL.
+
+### What gets published
+
+- UTF-8 files: HTML, CSS, JS, JSON, Markdown, CSV, SVG, and friends.
+- Binary files: PNG, JPEG, GIF, WebP, PDF, WOFF, and friends.
+- Refused: `.env`, `.env.*`, `*.pem`, `*.key`, `id_rsa`, `id_ed25519`, `*.p12`, `*.pfx`, and credential-shaped text.
+- Skipped: `.git`, `node_modules`, `.worktrees`, `.DS_Store`, symlinks.
+- The source directory stays untouched.
 
 ## Configuration
 
@@ -81,12 +134,13 @@ Plugin options are optional.
 | `allowOutsideWorkspace` | `false` | Allow publishing a directory outside the workspace |
 | `maxFileBytes` | 10 MiB | Per-file limit |
 | `maxTotalBytes` | 50 MiB | Per-publish limit |
+| `maxFiles` | 500 | Per-publish file count |
 
 ```jsonc
 {
   "plugins": [
     {
-      "package": "opencode-artifact-publish",
+      "package": "file:///absolute/path/to/opencode-artifact-publish",
       "options": {
         "publicBaseUrl": "http://mac.tailnet.ts.net:15001"
       }
@@ -95,26 +149,32 @@ Plugin options are optional.
 }
 ```
 
-## What gets published
+## Security
 
-- UTF-8 files are sent to the artifact service: HTML, CSS, JS, JSON, Markdown, CSV, SVG, and friends.
-- Binary files are copied into the local artifact folder after create/update: PNG, JPEG, GIF, WebP, PDF, WOFF, and friends.
-- `.env`, private keys, and credential-shaped text are refused.
-- Symlinks, `node_modules`, and `.git` are skipped.
-- The source directory stays untouched.
+- Publishing is limited to the workspace unless `allowOutsideWorkspace` is true.
+- Secret files and credential-shaped text are refused before upload.
+- The link is an authenticated server URL. Anyone who can reach the server and pass its auth can read the artifact.
+- Artifact HTML is untrusted. OpenCode serves it with `Content-Security-Policy: sandbox allow-scripts`.
+- The tool reads the server password from the local OpenCode service config. It never logs or returns it.
 
-## Identity
+## Troubleshooting
 
-The default key is `projectID + realpath(path)`. Publishing the same folder from any session updates the same artifact. Move the folder and you get a new artifact; the old link still works.
-
-Pass `key` to share one artifact across folders, or `title` to change the label without changing the URL.
+| Symptom | Fix |
+|---|---|
+| `Cannot publish: no OpenCode server URL` | Set `serverUrl` in plugin options, or check `~/.local/state/opencode/service.json`. |
+| `Artifacts are disabled` | Set `"experimental": { "artifacts": true }` and reload config. |
+| Link opens a password prompt | Use the OpenCode server password. For a phone link that should not prompt, pair the app or use a session token. |
+| Relative image is broken | Confirm the file exists inside the published folder and the path matches exactly. |
+| Artifact list is empty | The list is project-scoped; run it from a session in the project that published the artifact. |
+| `unchanged` but a screenshot is missing | Publish again; binary repair is part of the upsert path. |
 
 ## Limits
 
 - OpenCode artifacts are experimental.
-- The built-in local provider has no built-in gallery, versions, or comments. This plugin adds a TUI list and a Desktop panel; it does not add review threads.
-- The link is an authenticated server URL, not a public share. For a public snapshot, export the folder elsewhere.
+- The built-in local provider has no gallery, versions, or comments. This plugin adds a TUI list and a Desktop panel; it does not add review threads.
+- The link is not a public share. For a public snapshot, export the folder elsewhere.
 - The local provider stores artifacts under the OpenCode data directory, outside the workspace.
+- macOS and Linux are the tested platforms.
 
 ## Development
 
@@ -126,6 +186,14 @@ bun run build
 ```
 
 One seam: `publishArtifact(input, deps)` in `src/publish.ts`. Tests use a temp directory and a fake artifact API. The tool adapter and UI only format and call it.
+
+The GUI uses `@opencode/plugin/gui/vite` and must be rebuilt after changing `src/gui.tsx`:
+
+```sh
+bun run build
+```
+
+Commit `dist/gui-experimental.cjs` with the change.
 
 ## License
 
