@@ -83,6 +83,7 @@ export default Plugin.define({
   id: "artifact-publish.tui",
   async setup(context) {
     context.keymap.layer(() => ({
+      mode: "global",
       commands: [
         {
           id: "artifact-publish.artifacts",
