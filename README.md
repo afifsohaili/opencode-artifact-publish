@@ -36,17 +36,11 @@ Requires OpenCode 2.2.4 or newer and `experimental.artifacts` enabled.
 {
   "$schema": "https://opencode.ai/config.json",
   "experimental": { "artifacts": true },
-  "plugins": ["opencode-artifact-publish"]
-}
-```
-
-For a local checkout:
-
-```jsonc
-{
   "plugins": ["file:///absolute/path/to/opencode-artifact-publish"]
 }
 ```
+
+Clone the repo, point the plugin at the checkout, and OpenCode loads the server tool, the TUI command, and the Desktop panel from the package exports. The GUI bundle is committed; no build step for users.
 
 Restart is not required. OpenCode watches config and reloads plugins.
 
