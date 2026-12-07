@@ -13,7 +13,7 @@
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
-    "types": ["bun", "node"]
+    "types": ["bun", "node", "vite/client"]
   },
   "include": ["src", "test", "vite.config.ts"]
 }
