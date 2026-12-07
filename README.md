@@ -172,6 +172,7 @@ Plugin options are optional.
 | Relative image is broken | Confirm the file exists inside the published folder and the path matches exactly. |
 | Artifact list is empty | The list is project-scoped; run it from a session in the project that published the artifact. |
 | `unchanged` but a screenshot is missing | Publish again; binary repair is part of the upsert path. |
+| `/reload` throws `DirectoryNotFoundError` for a deleted artifact folder | A stale location is cached. Evict it: `opencode api delete "/api/debug/location?location[directory]=<deleted path>"`, then reload. |
 
 ## Limits
 
