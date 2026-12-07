@@ -1,5 +1,7 @@
 # opencode-artifact-publish
 
+[![CI](https://github.com/afifsohaili/opencode-artifact-publish/actions/workflows/ci.yml/badge.svg)](https://github.com/afifsohaili/opencode-artifact-publish/actions/workflows/ci.yml)
+
 Publish an agent-built HTML folder as a stable artifact link, without starting a Python server.
 
 The agent writes the HTML it already writes. `artifact_publish` uploads the folder, copies the PNGs and PDFs that `img src` and `a href` already point at, and returns one MagicDNS URL. The same folder always maps to the same artifact; publishing again updates the page in place.
